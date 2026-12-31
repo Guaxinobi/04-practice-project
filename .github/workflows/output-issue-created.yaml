@@ -25,7 +25,10 @@ jobs:
           EVENT_JSON: ${{ toJSON(github.event) }}
         run: echo "$EVENT_JSON"
       - name: "Output Issue Details"
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body}}
         run: |
-          echo "Issue Title: ${{ github.repository.issues.Title}}"
-          echo "Issue Description: ${{ github.repository.issues.Description}}"
+          echo "Issue Title: $ISSUE_TITLE"
+          echo "Issue Description: $ISSUE_BODY"
       
