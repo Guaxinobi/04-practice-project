@@ -1,6 +1,6 @@
 name: Output Event Details on Issue creation
 on:
-  issues: 
+  issues:
     types:
       - opened
       - reopened
@@ -27,8 +27,7 @@ jobs:
       - name: "Output Issue Details"
         env:
           ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_BODY: ${{ github.event.issue.body}}
+          ISSUE_BODY: ${{ github.event.issue.body }}
         run: |
           echo "Issue Title: $ISSUE_TITLE"
           echo "Issue Description: $ISSUE_BODY"
-      
