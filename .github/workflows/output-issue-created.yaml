@@ -6,6 +6,7 @@ on:
       - reopened
       - assigned
       - closed
+      - edited
 permissions:
   issues: write
 jobs:
