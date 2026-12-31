@@ -1,0 +1,23 @@
+name: Output Event Details on Issue creation
+on:
+  issues: 
+    types:
+      - opened
+jobs:
+  auto-assign:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Assign Guaxinobi to new Issue"
+        uses: pozil/auto-assign-issue@v4
+        with:
+          assignees: guaxinobi
+  output-event-details:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Output Event Details"
+        run: echo ${{ github.repository.event.details }}
+      - name: "Output Issue Details"
+        run: |
+          echo "Issue Title: ${{ github.repository.issues.Title}}"
+          echo "Issue Description: ${{ github.repository.issues.Description}}"
+      
