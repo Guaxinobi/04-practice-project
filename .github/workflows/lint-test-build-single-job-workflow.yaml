@@ -4,13 +4,13 @@ jobs:
   lint-test-build:
     runs-on: ubuntu-latest
     steps:
+      - name: "checkout repo"
+        uses: actions/checkout@v7
       - name: "Setup Nodejs"
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version-file: ".nvmrc"
           cache: "npm"
-      - name: "checkout repo"
-        uses: actions/checkout@v7
       - name: "Install Dependencies"
         run: npm ci
       - name: "Run eslint"
