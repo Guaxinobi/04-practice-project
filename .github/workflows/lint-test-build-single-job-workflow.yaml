@@ -11,10 +11,10 @@ jobs:
           - name: "Install Dependencies"
             run: npm ci
           - name: "Run eslint"
-            run: npm lint
+            run: npm run lint
           - name: "Run vite test"
-            run: npm test
+            run: npm run test
           - name: "Run vite build"
-            run: npm build
+            run: npm run build
           - name: "Deploy project"
             run: echo "Deploying project ..."
