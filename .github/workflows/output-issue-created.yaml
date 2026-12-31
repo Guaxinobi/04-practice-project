@@ -3,6 +3,11 @@ on:
   issues: 
     types:
       - opened
+      - reopened
+      - assigned
+      - closed
+permissions:
+  issues: write
 jobs:
   auto-assign:
     runs-on: ubuntu-latest
@@ -15,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "Output Event Details"
-        run: echo ${{ github.repository.event.details }}
+        run: echo ${{ github.event }}
       - name: "Output Issue Details"
         run: |
           echo "Issue Title: ${{ github.repository.issues.Title}}"
